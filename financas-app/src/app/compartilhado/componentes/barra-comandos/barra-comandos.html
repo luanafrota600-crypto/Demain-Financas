@@ -1,0 +1,16 @@
+<div id="comandos">
+  <!-- [routerLink] com colchetes: o valor vem de uma expressão (o input linkForm) -->
+  <a [routerLink]="linkForm()" class="botao">+ Adicionar</a>
+
+  <!--
+    ngModel: liga o campo ao Angular Forms.
+    (ngModelChange): disparado a cada alteração. O $event traz o novo texto digitado.
+    (O material do curso usa uma variável de template, #inputBusca, para ler o valor.
+     Com $event temos a garantia de receber o valor já atualizado.)
+  -->
+  <input type="search" name="busca"
+    placeholder="Digite para buscar"
+    aria-label="Buscar"
+    ngModel
+    (ngModelChange)="buscar($event ?? '')">
+</div>

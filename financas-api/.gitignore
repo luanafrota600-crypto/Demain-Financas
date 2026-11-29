@@ -1,0 +1,19 @@
+# Credenciais locais: NUNCA versionar
+.env
+
+# Saída de compilação do Maven
+target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+bin/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

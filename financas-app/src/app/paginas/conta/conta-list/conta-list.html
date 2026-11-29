@@ -1,0 +1,66 @@
+<h1>Contas</h1>
+<p class="ajuda">
+  Lugares onde o seu dinheiro fica: conta do banco, carteira, reserva, investimentos.
+  O saldo atual será calculado a partir dos lançamentos (fase 2).
+</p>
+
+<!-- Componente compartilhado: entrada linkForm e saída eventoBusca -->
+<app-barra-comandos
+  linkForm="/conta-form"
+  (eventoBusca)="consultar($event)"></app-barra-comandos>
+
+<!-- [ngModel] + (ngModelChange): o mesmo que [(ngModel)], mas chamando um método ao mudar -->
+<label class="filtro">
+  <input type="checkbox" [ngModel]="mostrarInativas()" (ngModelChange)="alternarInativas($event)">
+  Mostrar contas inativas
+</label>
+
+<!-- A div permite rolar a tabela para o lado no celular -->
+<div class="tabela-rolavel">
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Tipo</th>
+        <th class="numero">Saldo inicial</th>
+        <th>Situação</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- @for repete a linha para cada conta. track item.id ajuda o Angular a redesenhar só o que mudou -->
+      @for (item of registros(); track item.id) {
+        <!-- [class.inativo]: aplica a classe CSS quando a conta está inativa -->
+        <tr [class.inativo]="!item.ativa">
+          <td>{{ item.nome }}</td>
+          <td>{{ rotulos[item.tipo] }}</td>
+          <!-- Pipe currency: 1500.5 vira "R$ 1.500,50" (idioma configurado em app.config.ts) -->
+          <td class="numero">{{ item.saldoInicial | currency: 'BRL' }}</td>
+          <td>
+            <span class="selo" [class.selo-ativo]="item.ativa">
+              {{ item.ativa ? 'Ativa' : 'Inativa' }}
+            </span>
+          </td>
+          <td class="acoes">
+            <!-- Editar: abre o formulário com ?id=... na URL -->
+            <a routerLink="/conta-form" [queryParams]="{ id: item.id }" class="botao secundario">Editar</a>
+            @if (item.ativa) {
+              <button type="button" class="botao perigo" (click)="remover(item)">Desativar</button>
+            } @else {
+              <button type="button" class="botao" (click)="reativar(item)">Reativar</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="vazio">Nenhuma conta encontrada.</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="5">Total de registros: {{ registros().length }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

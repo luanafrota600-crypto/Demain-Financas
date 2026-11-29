@@ -1,0 +1,45 @@
+<h1>{{ edicao() ? 'Editar conta' : 'Nova conta' }}</h1>
+
+<!--
+  #form="ngForm": variável de template com o estado do formulário (form.valid, form.invalid).
+  (ngSubmit): chamado ao clicar em "Salvar" (ou apertar Enter).
+-->
+<form (ngSubmit)="salvar()" #form="ngForm">
+  <div class="grade">
+
+    <label for="nome">Nome</label>
+    <!-- required + maxlength: validações do próprio HTML, que o Angular Forms entende -->
+    <input type="text" id="nome" name="nome" required maxlength="60"
+      placeholder="Ex.: Nubank, Carteira"
+      [(ngModel)]="registro().nome">
+
+    <label for="tipo">Tipo</label>
+    <select id="tipo" name="tipo" required [(ngModel)]="registro().tipo">
+      <!--
+        keyvalue transforma o objeto de rótulos em uma lista de { key, value }:
+        key = 'CORRENTE' (vai para a API), value = 'Conta corrente' (aparece na tela)
+      -->
+      @for (opcao of rotulos | keyvalue: manterOrdem; track opcao.key) {
+        <option [ngValue]="opcao.key">{{ opcao.value }}</option>
+      }
+    </select>
+
+    <label for="saldoInicial">Saldo inicial (R$)</label>
+    <!-- step="0.01" permite centavos -->
+    <input type="number" id="saldoInicial" name="saldoInicial" required step="0.01"
+      [(ngModel)]="registro().saldoInicial">
+
+    <!-- Só aparece na edição: na inserção toda conta nasce ativa -->
+    @if (edicao()) {
+      <label for="ativa">Ativa</label>
+      <input type="checkbox" id="ativa" name="ativa" [(ngModel)]="registro().ativa">
+    }
+
+  </div>
+
+  <div class="botoes">
+    <a routerLink="/conta-list" class="botao secundario">Cancelar</a>
+    <!-- Desabilitado enquanto algum campo obrigatório estiver vazio -->
+    <button type="submit" class="botao" [disabled]="form.invalid">Salvar</button>
+  </div>
+</form>

@@ -1,0 +1,11 @@
+# Regras gerais (cada projeto também tem o seu .gitignore)
+
+# Credenciais: NUNCA versionar
+.env
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.idea/

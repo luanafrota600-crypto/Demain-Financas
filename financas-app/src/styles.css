@@ -1,0 +1,392 @@
+/* =============================================================================
+   Estilos globais da aplicação
+   -----------------------------------------------------------------------------
+   Valem para todos os componentes. Estilos específicos de um componente ficam
+   no próprio componente (propriedade `styles`), como na barra de comandos.
+
+   Organização:
+   1. Variáveis (cores, espaçamentos)  4. Botões e selos
+   2. Base e layout                    5. Formulários
+   3. Tabelas                          6. Celular (media queries)
+   ========================================================================== */
+
+/* ---------- 1. Variáveis: mude aqui para trocar o visual inteiro ---------- */
+:root {
+  --cor-primaria: #1f6f5c;
+  --cor-primaria-escura: #165244;
+  --cor-perigo: #b3261e;
+  --cor-texto: #1c1c1c;
+  --cor-texto-suave: #5f6368;
+  --cor-fundo: #f5f6f4;
+  --cor-superficie: #ffffff;
+  --cor-borda: #dadcd8;
+  --raio: 8px;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- 2. Base e layout ---------- */
+* {
+  box-sizing: border-box;
+}
+
+/*
+  No Angular, todo o conteúdo fica dentro de <app-root>.
+  Por isso o layout em grade é aplicado a ele, e não ao body (mesma observação do curso).
+*/
+body,
+app-root {
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+app-root {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "menu      principal"
+    "rodape    rodape";
+}
+
+header {
+  grid-area: cabecalho;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.5rem;
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+#titulo {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+#botao-menu {
+  display: none; /* só aparece no celular */
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+nav {
+  grid-area: menu;
+  background: var(--cor-superficie);
+  border-right: 1px solid var(--cor-borda);
+  padding: 1rem 0;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a,
+nav .em-breve {
+  display: block;
+  padding: 0.65rem 1.5rem;
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: var(--cor-fundo);
+}
+
+/* Classe aplicada pelo routerLinkActive no link da página atual */
+nav a.ativo {
+  color: var(--cor-primaria);
+  font-weight: 600;
+  border-left: 4px solid var(--cor-primaria);
+  padding-left: calc(1.5rem - 4px);
+}
+
+nav .em-breve {
+  color: var(--cor-texto-suave);
+  opacity: 0.6;
+  cursor: default;
+}
+
+nav .em-breve::after {
+  content: " · em breve";
+  font-size: 0.75rem;
+}
+
+main {
+  grid-area: principal;
+  padding: 1.5rem 2rem;
+  min-width: 0; /* permite que a tabela role sem estourar a grade */
+}
+
+footer {
+  grid-area: rodape;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  border-top: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.ajuda {
+  margin: 0 0 1.25rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- 3. Tabelas ---------- */
+.tabela-rolavel {
+  overflow-x: auto; /* no celular, a tabela rola para o lado */
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--cor-texto-suave);
+}
+
+td.numero,
+th.numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums; /* algarismos com a mesma largura */
+}
+
+tfoot td {
+  border-bottom: none;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+tr.inativo td {
+  color: var(--cor-texto-suave);
+}
+
+td.vazio {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  padding: 2rem;
+}
+
+/* Espaço entre os botões da coluna de ações
+   (display: flex na própria <td> quebraria a linha divisória da tabela) */
+td.acoes > * + * {
+  margin-left: 0.5rem;
+}
+
+/* ---------- 4. Botões e selos ---------- */
+.botao {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  background: var(--cor-primaria);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botao.secundario {
+  background: transparent;
+  color: var(--cor-primaria);
+}
+
+.botao.secundario:hover {
+  background: var(--cor-fundo);
+}
+
+.botao.perigo {
+  background: transparent;
+  border-color: var(--cor-perigo);
+  color: var(--cor-perigo);
+}
+
+.botao.perigo:hover {
+  background: #fbeceb;
+}
+
+.selo {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: #eceeea;
+  color: var(--cor-texto-suave);
+}
+
+.selo-ativo {
+  background: #e3f1ec;
+  color: var(--cor-primaria);
+}
+
+/* Cores dos grupos de categoria */
+.selo-receita {
+  background: #e3f1ec;
+  color: #1f6f5c;
+}
+
+.selo-essencial {
+  background: #e7eefb;
+  color: #2b55a3;
+}
+
+.selo-nao_essencial {
+  background: #fdf0e1;
+  color: #9a5a10;
+}
+
+/* ---------- 5. Formulários ---------- */
+input[type=text],
+input[type=number],
+input[type=search],
+select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  font: inherit;
+  background: var(--cor-superficie);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 1px;
+}
+
+/* O Angular adiciona ng-invalid e ng-touched aos campos inválidos já visitados */
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border-color: var(--cor-perigo);
+}
+
+form {
+  max-width: 34rem;
+  padding: 1.5rem;
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* Grade de duas colunas: rótulo à esquerda, campo à direita */
+.grade {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.9rem 1rem;
+  align-items: center;
+}
+
+.grade input[type=checkbox] {
+  justify-self: start;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--cor-texto-suave);
+}
+
+.filtros .filtro {
+  margin-bottom: 0;
+}
+
+/* ---------- 6. Celular (telas até 720px) ---------- */
+@media (max-width: 720px) {
+  app-root {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "cabecalho"
+      "menu"
+      "principal"
+      "rodape";
+  }
+
+  #botao-menu {
+    display: block;
+  }
+
+  /* Menu escondido por padrão; a classe "aberto" vem do signal menuAberto() */
+  nav {
+    display: none;
+    border-right: none;
+    border-bottom: 1px solid var(--cor-borda);
+    padding: 0.5rem 0;
+  }
+
+  nav.aberto {
+    display: block;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  /* No formulário, rótulo em cima do campo */
+  .grade {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .grade label {
+    margin-top: 0.6rem;
+  }
+
+  form {
+    padding: 1rem;
+  }
+}

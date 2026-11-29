@@ -1,0 +1,38 @@
+<!--
+  Layout base da aplicação: aparece em todas as telas.
+-->
+<header>
+  <div id="logo">
+    <span id="titulo">{{ titulo() }}</span>
+  </div>
+
+  <!-- Botão "hambúrguer": só aparece no celular (ver styles.css) -->
+  <button type="button" id="botao-menu" (click)="alternarMenu()"
+    [attr.aria-expanded]="menuAberto()" aria-label="Abrir menu">
+    &#9776;
+  </button>
+</header>
+
+<!--
+  [class.aberto]: adiciona a classe "aberto" quando menuAberto() é true.
+  routerLinkActive="ativo": adiciona a classe "ativo" ao link da página atual.
+-->
+<nav [class.aberto]="menuAberto()">
+  <ul>
+    <li><a routerLink="/conta-list" routerLinkActive="ativo" (click)="fecharMenu()">Contas</a></li>
+    <li><a routerLink="/categoria-list" routerLinkActive="ativo" (click)="fecharMenu()">Categorias</a></li>
+    <!-- Próximas fases (ainda sem tela) -->
+    <li><span class="em-breve" title="Fase 2">Cartões</span></li>
+    <li><span class="em-breve" title="Fase 2">Lançamentos</span></li>
+    <li><span class="em-breve" title="Fase 3">Resumo do mês</span></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- O componente da rota atual é desenhado aqui -->
+  <router-outlet></router-outlet>
+</main>
+
+<footer>
+  <span>Demain Finanças · versão 0.1</span>
+</footer>

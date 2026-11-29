@@ -1,0 +1,97 @@
+###############################################################################
+# Requisições de teste da API
+# -----------------------------------------------------------------------------
+# Abra este arquivo no VS Code com a extensão "REST Client" (a mesma do curso)
+# e clique em "Send Request" acima de cada requisição.
+# A API precisa estar rodando (porta 9000).
+###############################################################################
+
+@api = http://localhost:9000
+
+### =========================== CONTAS ===========================
+
+### Listar todas as contas
+GET {{api}}/conta/consultar
+
+### Listar só as contas ativas
+GET {{api}}/conta/consultar?ativa=true
+
+### Buscar por parte do nome
+GET {{api}}/conta/consultar?termoBusca=nu
+
+### Buscar uma conta pelo id
+GET {{api}}/conta/consultar/1
+
+### Buscar uma conta que não existe (deve responder 404)
+GET {{api}}/conta/consultar/999
+
+### Inserir uma conta (responde 201 com o id gerado)
+POST {{api}}/conta/inserir
+Content-Type: application/json
+
+{
+    "nome": "Investimentos",
+    "tipo": "INVESTIMENTO",
+    "saldoInicial": 150.75
+}
+
+### Atualizar uma conta (precisa do id)
+PUT {{api}}/conta/atualizar
+Content-Type: application/json
+
+{
+    "id": 3,
+    "nome": "Carteira",
+    "tipo": "CARTEIRA",
+    "saldoInicial": 80.00,
+    "ativa": true
+}
+
+### Desativar uma conta (exclusão lógica)
+DELETE {{api}}/conta/remover/4
+
+### ========================= CATEGORIAS =========================
+
+### Listar todas as categorias
+GET {{api}}/categoria/consultar
+
+### Filtrar por grupo
+GET {{api}}/categoria/consultar?grupo=ESSENCIAL
+
+### Buscar por nome, só ativas
+GET {{api}}/categoria/consultar?termoBusca=ali&ativa=true
+
+### Buscar uma categoria pelo id
+GET {{api}}/categoria/consultar/21
+
+### Inserir uma categoria
+POST {{api}}/categoria/inserir
+Content-Type: application/json
+
+{
+    "nome": "Academia",
+    "grupo": "ESSENCIAL"
+}
+
+### Inserir uma categoria com nome repetido (deve falhar: RN01)
+POST {{api}}/categoria/inserir
+Content-Type: application/json
+
+{
+    "nome": "Alimentação",
+    "grupo": "NAO_ESSENCIAL"
+}
+
+### Atualizar uma categoria
+PUT {{api}}/categoria/atualizar
+Content-Type: application/json
+
+{
+    "id": 22,
+    "nome": "Plataformas de streaming",
+    "grupo": "NAO_ESSENCIAL",
+    "ativa": true
+}
+
+### Desativar uma categoria
+DELETE {{api}}/categoria/remover/15

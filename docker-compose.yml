@@ -1,0 +1,31 @@
+# ==============================================================================
+# Banco de dados de DESENVOLVIMENTO
+# ------------------------------------------------------------------------------
+# Sobe um MySQL 8 em um contêiner Docker, sem precisar instalar o MySQL na máquina.
+#
+#   Subir:    docker compose up -d
+#   Parar:    docker compose down
+#   Ver logs: docker compose logs -f mysql
+#
+# Os dados ficam guardados no volume "financas-dados" e NÃO se perdem ao parar
+# o contêiner. (Só se perdem com "docker compose down -v".)
+#
+# A senha abaixo é só para uso local. Ela é a mesma do financas-api/.env.example.
+# ==============================================================================
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: financas-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: financas
+      TZ: America/Rio_Branco
+    ports:
+      - "3306:3306"
+    volumes:
+      - financas-dados:/var/lib/mysql
+
+volumes:
+  financas-dados:

@@ -1,0 +1,30 @@
+<h1>{{ edicao() ? 'Editar categoria' : 'Nova categoria' }}</h1>
+
+<!-- Explicações detalhadas de cada recurso do formulário em ../../conta/conta-form/conta-form.html -->
+<form (ngSubmit)="salvar()" #form="ngForm">
+  <div class="grade">
+
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" name="nome" required maxlength="60"
+      placeholder="Ex.: Alimentação, Internet"
+      [(ngModel)]="registro().nome">
+
+    <label for="grupo">Grupo</label>
+    <select id="grupo" name="grupo" required [(ngModel)]="registro().grupo">
+      @for (opcao of rotulos | keyvalue: manterOrdem; track opcao.key) {
+        <option [ngValue]="opcao.key">{{ opcao.value }}</option>
+      }
+    </select>
+
+    @if (edicao()) {
+      <label for="ativa">Ativa</label>
+      <input type="checkbox" id="ativa" name="ativa" [(ngModel)]="registro().ativa">
+    }
+
+  </div>
+
+  <div class="botoes">
+    <a routerLink="/categoria-list" class="botao secundario">Cancelar</a>
+    <button type="submit" class="botao" [disabled]="form.invalid">Salvar</button>
+  </div>
+</form>

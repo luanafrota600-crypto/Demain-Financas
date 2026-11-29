@@ -1,0 +1,73 @@
+<h1>Categorias</h1>
+<p class="ajuda">
+  Classificam as receitas e despesas. Os grupos permitem comparar o essencial com o não essencial.
+</p>
+
+<app-barra-comandos
+  linkForm="/categoria-form"
+  (eventoBusca)="consultar($event)"></app-barra-comandos>
+
+<div class="filtros">
+  <label class="filtro">
+    Grupo:
+    <select [ngModel]="grupo()" (ngModelChange)="alterarGrupo($event)" aria-label="Filtrar por grupo">
+      <option value="">Todos</option>
+      @for (opcao of rotulos | keyvalue: manterOrdem; track opcao.key) {
+        <option [value]="opcao.key">{{ opcao.value }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="filtro">
+    <input type="checkbox" [ngModel]="mostrarInativas()" (ngModelChange)="alternarInativas($event)">
+    Mostrar categorias inativas
+  </label>
+</div>
+
+<div class="tabela-rolavel">
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Grupo</th>
+        <th>Situação</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of registros(); track item.id) {
+        <tr [class.inativo]="!item.ativa">
+          <td>{{ item.nome }}</td>
+          <td>
+            <!-- A classe muda conforme o grupo, para colorir o selo (ver styles.css) -->
+            <span [class]="'selo selo-' + item.grupo.toLowerCase()">
+              {{ rotulos[item.grupo] }}
+            </span>
+          </td>
+          <td>
+            <span class="selo" [class.selo-ativo]="item.ativa">
+              {{ item.ativa ? 'Ativa' : 'Inativa' }}
+            </span>
+          </td>
+          <td class="acoes">
+            <a routerLink="/categoria-form" [queryParams]="{ id: item.id }" class="botao secundario">Editar</a>
+            @if (item.ativa) {
+              <button type="button" class="botao perigo" (click)="remover(item)">Desativar</button>
+            } @else {
+              <button type="button" class="botao" (click)="reativar(item)">Reativar</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" class="vazio">Nenhuma categoria encontrada.</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4">Total de registros: {{ registros().length }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
